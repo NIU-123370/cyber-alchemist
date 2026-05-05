@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      background: #0a0a0f;
+      color: #e4e4e7;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e1e2e;
+    }
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #a855f7, #22d3ee);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .header-text h1 {
+      font-size: 14px;
+      font-weight: bold;
+      background: linear-gradient(to right, #a855f7, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-text p {
+      font-size: 10px;
+      color: #71717a;
+    }
+    .status {
+      background: #12121a;
+      border: 1px solid #1e1e2e;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .status-row:last-child { margin-bottom: 0; }
+    .status-label { font-size: 11px; color: #71717a; }
+    .status-value { font-size: 12px; font-weight: bold; }
+    .status-value.active { color: #22d3ee; }
+    .status-value.inactive { color: #52525b; }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+    .dot.active { background: #22d3ee; animation: pulse 2s infinite; }
+    .dot.inactive { background: #3f3f46; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .fragment {
+      background: linear-gradient(135deg, #a855f720, #22d3ee20);
+      border: 1px solid #a855f740;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .fragment-title {
+      font-size: 10px;
+      color: #a855f7;
+      margin-bottom: 4px;
+    }
+    .fragment-text {
+      font-size: 12px;
+      color: #e4e4e7;
+    }
+    .fragment-hint {
+      font-size: 10px;
+      color: #52525b;
+      margin-top: 4px;
+    }
+    .button {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(to right, #7c3aed, #0891b2);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .button:hover { opacity: 0.9; }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 10px;
+      color: #3f3f46;
+    }
+    #notification {
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      display: none;
+    }
+    #notification.success {
+      display: block;
+      background: #064e3b20;
+      border: 1px solid #065f46;
+      color: #34d399;
+    }
+    #notification.error {
+      display: block;
+      background: #7f1d1d20;
+      border: 1px solid #991b1b;
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">⚡</div>
+    <div class="header-text">
+      <h1>赛博义体植入</h1>
+      <p>CYBER IMPLANT v1.0</p>
+    </div>
+  </div>
+
+  <div class="status">
+    <div class="status-row">
+      <span class="status-label">GitHub 监测</span>
+      <span id="github-status" class="status-value inactive">
+        <span class="dot inactive"></span>未检测
+      </span>
+    </div>
+    <div class="status-row">
+      <span class="status-label">飞书监测</span>
+      <span id="feishu-status" class="status-value inactive">
+        <span class="dot inactive"></span>未检测
+      </span>
+    </div>
+    <div class="status-row">
+      <span class="status-label">今日碎片</span>
+      <span id="fragments-count" class="status-value active">0</span>
+    </div>
+  </div>
+
+  <div id="fragment-display" class="fragment" style="display:none;">
+    <div class="fragment-title">最新成就碎片</div>
+    <div id="fragment-text" class="fragment-text"></div>
+    <div class="fragment-hint">前往赛博炼金器查看完整成就</div>
+  </div>
+
+  <button id="forge-btn" class="button" disabled>
+    义体能量不足，请先活动
+  </button>
+
+  <div id="notification"></div>
+
+  <div class="footer">
+    SECTOR-7G IMPLANT SYSTEM
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+:root {
+  --glow-purple: #a855f7;
+  --glow-cyan: #22d3ee;
+  --glow-gold: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: #0a0a0f;
+  color: #e4e4e7;
+  min-height: 100vh;
+}
+
+/* ========== CRT Scanline overlay ========== */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.03) 0px,
+    rgba(0, 0, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+}
+
+/* ========== Noise texture ========== */
+.noise-bg {
+  position: relative;
+}
+
+.noise-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== Rarity Glow System (Enhanced) ========== */
+.glow-r {
+  --glow-color: #78716c;
+  box-shadow: 0 0 10px rgba(120, 113, 108, 0.3);
+}
+
+.glow-sr {
+  --glow-color: #94a3b8;
+  box-shadow:
+    0 0 10px rgba(148, 163, 184, 0.3),
+    0 0 20px rgba(148, 163, 184, 0.15),
+    inset 0 0 15px rgba(148, 163, 184, 0.05);
+  animation: glow-pulse-sr 2s ease-in-out infinite;
+}
+
+.glow-ssr {
+  --glow-color: #f59e0b;
+  box-shadow:
+    0 0 15px rgba(245, 158, 11, 0.4),
+    0 0 30px rgba(245, 158, 11, 0.2),
+    0 0 60px rgba(245, 158, 11, 0.1),
+    inset 0 0 20px rgba(245, 158, 11, 0.05);
+  animation: glow-pulse-ssr 1.5s ease-in-out infinite;
+}
+
+.glow-ur {
+  --glow-color: #a855f7;
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.5),
+    0 0 40px rgba(34, 211, 238, 0.3),
+    0 0 80px rgba(168, 85, 247, 0.15),
+    inset 0 0 30px rgba(168, 85, 247, 0.08);
+  animation: glow-pulse-ur 1s ease-in-out infinite;
+}
+
+@keyframes glow-pulse-sr {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(148, 163, 184, 0.3), 0 0 20px rgba(148, 163, 184, 0.15), inset 0 0 15px rgba(148, 163, 184, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(148, 163, 184, 0.5), 0 0 40px rgba(148, 163, 184, 0.25), inset 0 0 20px rgba(148, 163, 184, 0.08);
+  }
+}
+
+@keyframes glow-pulse-ssr {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4), 0 0 30px rgba(245, 158, 11, 0.2), 0 0 60px rgba(245, 158, 11, 0.1), inset 0 0 20px rgba(245, 158, 11, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.7), 0 0 60px rgba(245, 158, 11, 0.4), 0 0 100px rgba(245, 158, 11, 0.2), inset 0 0 30px rgba(245, 158, 11, 0.1);
+  }
+}
+
+@keyframes glow-pulse-ur {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(34, 211, 238, 0.3), 0 0 80px rgba(168, 85, 247, 0.15), inset 0 0 30px rgba(168, 85, 247, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.8), 0 0 80px rgba(34, 211, 238, 0.5), 0 0 120px rgba(168, 85, 247, 0.25), inset 0 0 40px rgba(168, 85, 247, 0.12);
+  }
+}
+
+/* ========== Animated Border (SR+) ========== */
+.border-animated {
+  position: relative;
+  border: none !important;
+  background: #12121a;
+  border-radius: 0.75rem;
+}
+
+.border-animated::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(0.75rem + 2px);
+  padding: 2px;
+  background: var(--border-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-flow 3s linear infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes border-flow {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+.border-sr { --border-gradient: linear-gradient(135deg, #94a3b8, #64748b, #94a3b8, #475569); }
+.border-ssr { --border-gradient: linear-gradient(135deg, #f59e0b, #d97706, #fbbf24, #b45309); }
+.border-ur { --border-gradient: linear-gradient(135deg, #a855f7, #22d3ee, #c084fc, #67e8f9, #a855f7); }
+
+/* ========== Metal texture for R cards ========== */
+.metal-texture {
+  background-image:
+    linear-gradient(135deg, rgba(120, 113, 108, 0.1) 0%, transparent 50%),
+    linear-gradient(225deg, rgba(120, 113, 108, 0.05) 0%, transparent 50%);
+  border: 1px solid rgba(120, 113, 108, 0.3);
+}
+
+/* ========== Holographic effect for UR ========== */
+.holographic {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.15) 0%,
+    rgba(34, 211, 238, 0.15) 20%,
+    rgba(244, 114, 182, 0.1) 40%,
+    rgba(168, 85, 247, 0.15) 60%,
+    rgba(34, 211, 238, 0.15) 80%,
+    rgba(244, 114, 182, 0.1) 100%
+  );
+  background-size: 300% 300%;
+  animation: holographic-shift 3s ease infinite;
+}
+
+@keyframes holographic-shift {
+  0% { background-position: 0% 0%; }
+  33% { background-position: 100% 50%; }
+  66% { background-position: 50% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* ========== Forge Loading — Alchemy Circle ========== */
+.forge-loading {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.alchemy-outer {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-top-color: #a855f7;
+  border-right-color: rgba(168, 85, 247, 0.3);
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+}
+
+.alchemy-inner {
+  position: absolute;
+  inset: 20px;
+  border: 2px solid transparent;
+  border-bottom-color: #22d3ee;
+  border-left-color: rgba(34, 211, 238, 0.3);
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite reverse;
+}
+
+.alchemy-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a855f7, #22d3ee);
+  animation: energy-breathe 1s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6), 0 0 40px rgba(34, 211, 238, 0.3);
+}
+
+@keyframes energy-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+.alchemy-rune {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  animation: orbit 3s linear infinite;
+}
+
+.alchemy-rune::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 6px #a855f7;
+}
+
+.alchemy-rune:nth-child(1) { animation-delay: 0s; }
+.alchemy-rune:nth-child(2) { animation-delay: -0.5s; }
+.alchemy-rune:nth-child(3) { animation-delay: -1s; }
+.alchemy-rune:nth-child(4) { animation-delay: -1.5s; }
+.alchemy-rune:nth-child(5) { animation-delay: -2s; }
+.alchemy-rune:nth-child(6) { animation-delay: -2.5s; }
+
+.alchemy-rune:nth-child(3)::after,
+.alchemy-rune:nth-child(5)::after {
+  background: #22d3ee;
+  box-shadow: 0 0 6px #22d3ee;
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(55px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(55px) rotate(-360deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========== Reveal Flash ========== */
+.reveal-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.8), rgba(168,85,247,0.3), transparent 70%);
+  z-index: 100;
+  pointer-events: none;
+  animation: reveal-flash 0.4s ease-out forwards;
+}
+
+@keyframes reveal-flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ========== Ring Expand ========== */
+.ring-expand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border: 2px solid var(--glow-purple);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ring-expand 0.8s ease-out forwards;
+}
+
+@keyframes ring-expand {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* ========== Energy Ring (Forge Button) ========== */
+.energy-ring {
+  position: relative;
+}
+
+.energy-ring::before,
+.energy-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 1rem;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  animation: energy-ring-pulse 2s ease-out infinite;
+}
+
+.energy-ring::after {
+  inset: -8px;
+  border-color: rgba(34, 211, 238, 0.3);
+  animation-delay: 0.5s;
+}
+
+@keyframes energy-ring-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* ========== Text Glitch (UR Title) ========== */
+.text-glitch {
+  position: relative;
+}
+
+.text-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #22d3ee;
+  opacity: 0;
+  animation: text-glitch 4s steps(2) infinite;
+  clip-path: inset(0 0 0 0);
+}
+
+@keyframes text-glitch {
+  0%, 95%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
+  96% { opacity: 0.6; transform: translate(-2px, 1px); clip-path: inset(20% 0 60% 0); }
+  97% { opacity: 0; }
+  98% { opacity: 0.4; transform: translate(2px, -1px); clip-path: inset(50% 0 20% 0); }
+  99% { opacity: 0; }
+}
+
+/* ========== Title Glow ========== */
+.title-glow {
+  text-shadow:
+    0 0 10px rgba(168, 85, 247, 0.5),
+    0 0 20px rgba(168, 85, 247, 0.3),
+    0 0 40px rgba(34, 211, 238, 0.2);
+}
+
+.title-glow-ur {
+  text-shadow:
+    0 0 10px rgba(168, 85, 247, 0.6),
+    0 0 20px rgba(34, 211, 238, 0.4),
+    0 0 40px rgba(168, 85, 247, 0.3),
+    0 0 60px rgba(34, 211, 238, 0.15);
+}
+
+.title-glow-ssr {
+  text-shadow:
+    0 0 10px rgba(245, 158, 11, 0.5),
+    0 0 20px rgba(245, 158, 11, 0.3),
+    0 0 40px rgba(245, 158, 11, 0.15);
+}
+
+/* ========== Psychosis glitch ========== */
+@keyframes glitch-horizontal {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+  10% { clip-path: inset(20% 0 60% 0); transform: translateX(-3px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translateX(3px); }
+  30% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+}
+
+.glitch-active {
+  animation: glitch-horizontal 0.3s ease-in-out infinite;
+}
+
+.psychosis-vignette {
+  box-shadow: inset 0 0 100px rgba(255, 0, 0, 0.1);
+}
+
+/* ========== Darknet border ========== */
+@keyframes darknet-pulse {
+  0%, 100% { border-color: rgba(239, 68, 68, 0.2); }
+  50% { border-color: rgba(239, 68, 68, 0.5); }
+}
+
+.darknet-border {
+  animation: darknet-pulse 2s ease-in-out infinite;
+}
+
+/* ========== Hero Background Glow ========== */
+.hero-glow {
+  position: relative;
+}
+
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(168, 85, 247, 0.12) 0%, rgba(34, 211, 238, 0.06) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ========== Floating Particles ========== */
+.particle-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-particle var(--duration, 8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes float-particle {
+  0% { opacity: 0; transform: translateY(0) translateX(0); }
+  15% { opacity: 0.6; }
+  85% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-120px) translateX(var(--drift, 20px)); }
+}
+
+/* ========== Decorative Line ========== */
+.deco-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glow-purple), var(--glow-cyan), transparent);
+  opacity: 0.5;
+  position: relative;
+}
+
+.deco-line::after {
+  content: '';
+  position: absolute;
+  inset: -2px 20% -2px 20%;
+  background: inherit;
+  filter: blur(4px);
+  opacity: 0.6;
+}
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
